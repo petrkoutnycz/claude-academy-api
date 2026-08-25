@@ -1,0 +1,11 @@
+[
+  {
+    "task": "Write a Python function that takes an AWS ARN string and extracts the service name from it. For example, given 'arn:aws:s3:::my-bucket' it should return 's3'."
+  },
+  {
+    "task": "Create a JSON object representing an AWS IAM policy that allows read-only access to a specific S3 bucket named 'analytics-data-2024'."
+  },
+  {
+    "task": "Write a regex pattern that validates AWS access key IDs, which start with 'AKIA' or 'ASIA' followed by 16 alphanumeric characters."
+  }
+]
