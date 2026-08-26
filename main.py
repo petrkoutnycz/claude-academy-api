@@ -15,12 +15,6 @@ VALIDATORS = {
 
 client = Anthropic()
 
-system_prompt = """
-You are a patient math tutor.
-Do not directly answer a student's questions.
-Guide them to a solution step by step.
-"""
-
 def add_user_message(messages, text):
     user_message = {"role": "user", "content": text}
     messages.append(user_message)
@@ -49,31 +43,31 @@ def chat(messages, system=None, stop_sequences=[], model="claude-sonnet-4-5"):
 
 def generate_dataset():
     prompt = """
-Generate an evaluation dataset for a prompt evaluation. The dataset will be used to evaluate prompts that generate Python, JSON, or Regex specifically for AWS-related tasks. Generate an array of JSON objects, each representing task that requires Python, JSON, or a Regex to complete.
+    Generate an evaluation dataset for a prompt evaluation. The dataset will be used to evaluate prompts that generate Python, JSON, or Regex specifically for AWS-related tasks. Generate an array of JSON objects, each representing task that requires Python, JSON, or a Regex to complete.
 
-Example output:
-```json
-[
-\{
-    "task": "Description of task",
-    "format": "python" | "json" | "regex"
-\},
-...additional
-]
-```
+    Example output:
+    ```json
+    [
+    \{
+        "task": "Description of task",
+        "format": "python" | "json" | "regex"
+    \},
+    ...additional
+    ]
+    ```
 
-* Focus on tasks that can be solved by writing a single Python function, a single JSON object, or a single regex
-* Focus on tasks that do not require writing much code
-* Respond only with Python, JSON, or a plain Regex
-* Do not add any comments or commentary or explanation
+    * Focus on tasks that can be solved by writing a single Python function, a single JSON object, or a single regex
+    * Focus on tasks that do not require writing much code
+    * Respond only with Python, JSON, or a plain Regex
+    * Do not add any comments or commentary or explanation
 
-Please generate 3 objects.
-"""
+    Please generate 3 objects.
+    """
 
     messages = []
     add_user_message(messages, prompt)
     add_assistant_message(messages, "```json")
-    text = chat(messages, stop_sequences=["```"])
+    text = chat(messages, stop_sequences=["```"], model="claude-haiku-4-5")
     return json.loads(text)
 
 def run_sample_chat():
@@ -105,7 +99,7 @@ def run_test_case_prompt(test_case):
     
     messages = []
     add_user_message(messages, prompt)
-    output = chat(messages, model="claude-haiku-4-5")
+    output = chat(messages)
     return output
 
 def run_test_case(test_case):
