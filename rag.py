@@ -4,7 +4,9 @@ load_dotenv()
 import voyageai
 from langchain_core.vectorstores import InMemoryVectorStore
 
-voyage_client = voyageai.Client()
+# max_retries lets the SDK retry rate-limit (429), service-unavailable, and
+# timeout errors with exponential backoff + jitter; it defaults to 0 (no retry).
+voyage_client = voyageai.Client(max_retries=5)
 
 
 def embed(texts, input_type="document", model="voyage-3.5-lite"):
