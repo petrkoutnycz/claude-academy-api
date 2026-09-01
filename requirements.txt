@@ -1,5 +1,0 @@
-anthropic
-python-dotenv
-voyageai
-langchain-core
-rank-bm25
